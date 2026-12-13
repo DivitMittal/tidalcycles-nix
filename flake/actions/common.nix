@@ -1,7 +1,9 @@
 {inputs, ...}: {
   imports = [inputs.actions-nix.flakeModules.default];
 
-  _module.args = {
+  _module.args = rec {
+    # Action pins shared from infra-nixCfg; bump them there, then update this input.
+    ghaPins = import (inputs.infra-nixCfg + "/lib/gha-pins.nix");
     common-on = rec {
       push = {
         branches = ["main"];
@@ -21,18 +23,18 @@
     common-actions = [
       {
         name = "Checkout repo";
-        uses = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"; # v7.0.1
+        uses = ghaPins.checkout;
         "with" = {
           fetch-depth = 1;
           persist-credentials = false;
         };
       }
       {
-        uses = "DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa"; # v23
+        uses = ghaPins.nixInstaller;
       }
       {
         name = "Magic Nix Cache(Use GitHub Actions Cache)";
-        uses = "DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7"; # v15
+        uses = ghaPins.magicNixCache;
       }
     ];
   };
