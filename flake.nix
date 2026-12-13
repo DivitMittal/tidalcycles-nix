@@ -39,5 +39,9 @@
       };
     };
     import-tree.url = "github:vic/import-tree";
+    infra-nixCfg = {
+      url = "github:DivitMittal/infra-nixCfg";
+      flake = false;
+    };
   };
 }
