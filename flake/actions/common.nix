@@ -35,6 +35,7 @@
       {
         name = "Magic Nix Cache(Use GitHub Actions Cache)";
         uses = ghaPins.magicNixCache;
+        "with".use-flakehub = false;
       }
     ];
   };
