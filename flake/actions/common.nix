@@ -6,11 +6,15 @@
     ghaPins = import (inputs.infra-nixCfg + "/lib/gha-pins.nix");
     common-on = rec {
       push = {
-        branches = ["main"];
+        branches = ["master"];
         paths = [
           "flake.nix"
           "flake.lock"
           "flake/**"
+          "lib/**"
+          "modules/**"
+          "packages/**"
+          "profiles/**"
         ];
       };
       pull_request = push;

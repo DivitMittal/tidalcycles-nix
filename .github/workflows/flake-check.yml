@@ -26,16 +26,24 @@ jobs:
 'on':
   pull_request:
     branches:
-    - main
+    - master
     paths:
     - flake.nix
     - flake.lock
     - flake/**
+    - lib/**
+    - modules/**
+    - packages/**
+    - profiles/**
   push:
     branches:
-    - main
+    - master
     paths:
     - flake.nix
     - flake.lock
     - flake/**
+    - lib/**
+    - modules/**
+    - packages/**
+    - profiles/**
   workflow_dispatch: {}
