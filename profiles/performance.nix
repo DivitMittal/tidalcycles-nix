@@ -40,7 +40,7 @@
     };
 
     development = {
-      enableGhc = true;
+      enableGhc = false;
       enableCabal = true;
       enableStack = false;
     };

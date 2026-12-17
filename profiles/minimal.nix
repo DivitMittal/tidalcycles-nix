@@ -28,7 +28,7 @@
     helpers.installScripts = true;
 
     development = {
-      enableGhc = true;
+      enableGhc = false;
       enableCabal = false;
       enableStack = false;
     };
