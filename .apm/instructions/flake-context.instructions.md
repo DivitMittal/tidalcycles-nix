@@ -10,10 +10,9 @@ applyTo: "flake/**"
 ### Files
 
 - `formatters.nix` — treefmt config: alejandra (formatting), deadnix (dead code), statix (lints). All three must pass before a commit.
-- `checks.nix` — pre-commit hooks: whitespace trimming, large-file guard, merge-conflict detection, and the treefmt check.
-- `devshells.nix` — `nix develop` environment. Provides: nixd (LSP), alejandra, apm-cli. Installs pre-commit hooks on shell entry.
+- `checks.nix` — pre-commit hooks (via `prek`): whitespace trimming, large-file guard, merge-conflict detection, and `actions-nix` workflow checks.
+- `devshells.nix` — `nix develop` environment. Provides: nixd (LSP), alejandra, apm-cli. Installs pre-commit hooks and syncs APM context on shell entry.
 - `actions/` — GitHub Actions workflows generated via actions-nix. **Do NOT hand-edit files under `.github/workflows/`**; edit the Nix source in `actions/` instead and let the generator produce the YAML.
-- `packages.nix` — exposes helper scripts (boot-script builders, supercollider-script builders) as named flake packages under `packages.<system>.*`.
 
 ## Required Checks Before Committing
 

@@ -74,19 +74,24 @@ tidal-repl              # in another terminal
 
 ## Profiles
 
-Drop-in option sets for common setups:
+Drop-in home-manager modules for common setups:
 
 ```nix
-programs.tidalcycles = inputs.tidalcycles-nix.profiles.standard;  # or minimal / performance / studio
+imports = [
+  inputs.tidalcycles-nix.homeManagerModules.default
+  inputs.tidalcycles-nix.profiles.standard  # or minimal / performance / studio
+];
 ```
 
 Override individual options on top:
 
 ```nix
-programs.tidalcycles = lib.mkMerge [
+imports = [
+  inputs.tidalcycles-nix.homeManagerModules.default
   inputs.tidalcycles-nix.profiles.performance
-  { boot.orbits = 24; }
 ];
+
+programs.tidalcycles.boot.orbits = lib.mkForce 24;
 ```
 
 ## Configuration examples

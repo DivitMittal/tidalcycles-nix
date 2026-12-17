@@ -50,21 +50,20 @@ sclang                   # SuperCollider interpreter wrapper
 tidalcycles-nix/
 ├── flake.nix                       # Main flake, uses flake-parts
 ├── flake/                          # Flake-parts modules
+│   ├── actions/                   # actions-nix workflow definitions
 │   ├── devshells.nix              # nix develop environment
 │   ├── formatters.nix             # treefmt config (alejandra, deadnix, statix)
-│   ├── checks.nix                 # Pre-commit hooks and validation
-│   └── packages.nix               # Exported packages
+│   └── checks.nix                 # Pre-commit hooks and validation
 ├── lib/                            # Custom utilities and types
 │   ├── default.nix                # Exports custom and types
 │   ├── custom.nix                 # scanPaths, mkBootScript helpers
 │   └── types.nix                  # Custom Nix types (connectionType, midiDeviceType, etc.)
 ├── modules/
+│   ├── default.nix                # Exports homeManagerModules and nixosModules
 │   ├── home-manager/
-│   │   ├── default.nix            # Auto-imports tidalcycles.nix
 │   │   └── tidalcycles.nix        # Main module (~622 lines, comprehensive options)
 │   └── nixos/
-│       ├── default.nix
-│       └── audio.nix              # System-level audio configuration (future)
+│       └── audio.nix              # System-level audio configuration (optional)
 ├── packages/
 │   ├── boot-scripts/              # Haskell BootTidal.hs generators
 │   │   ├── default.nix            # mkBootScript function

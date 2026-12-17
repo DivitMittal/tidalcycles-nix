@@ -7,12 +7,11 @@ applyTo: "modules/**"
 
 ```
 modules/
+  default.nix          # Exports homeManagerModules and nixosModules
   home-manager/
-    default.nix        # Auto-imports tidalcycles.nix via import-tree
     tidalcycles.nix    # Main module (~622 lines)
   nixos/
-    default.nix
-    audio.nix          # System-level audio config (optional, not imported by default)
+    audio.nix          # System-level audio config (optional NixOS module)
 ```
 
 ## `modules/home-manager/tidalcycles.nix`
@@ -40,4 +39,4 @@ The primary deliverable of this repo. Key characteristics:
 
 ## `modules/nixos/audio.nix`
 
-System-level audio configuration (PipeWire, JACK, ALSA settings). Currently future/optional — it is not wired into the default exports and users must import it explicitly if needed. Do not add it to `modules/nixos/default.nix` without a clear use-case.
+System-level audio configuration (PipeWire, JACK, ALSA settings). Exported as `nixosModules.default` and `nixosModules.audio` in `modules/default.nix` for optional NixOS use.

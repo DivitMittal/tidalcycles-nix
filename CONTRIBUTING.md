@@ -18,7 +18,7 @@ nix develop   # enter dev shell (nixd, alejandra)
 
 1. Fork the repo and create a branch: `feat/description` or `fix/description`
 2. Keep commits atomic; use [Conventional Commits](https://www.conventionalcommits.org/) format
-3. Open a PR against `main` with a clear description of what and why
+3. Open a PR against `master` with a clear description of what and why
 
 ## Reporting Issues
 

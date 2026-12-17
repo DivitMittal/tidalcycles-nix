@@ -5,7 +5,7 @@ applyTo: "profiles/**"
 
 ## What Profiles Are
 
-Profiles are **pure attrsets** of `programs.tidalcycles.*` option values. They are not home-manager modules — no `{ config, lib, pkgs, ... }:` function wrapper, no `options`, no `config` key.
+Profiles are home-manager module attrsets of `programs.tidalcycles.*` option values (`minimal`, `standard`, `performance` are plain attrsets; `studio` takes `{pkgs, ...}:` for `extraHaskellPackages`). They do not declare `options` or `config` keys.
 
 A profile file looks like:
 
