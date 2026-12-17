@@ -1,0 +1,47 @@
+lockfile_version: '1'
+apm_version: 0.42.0
+manifest_targets:
+- claude
+- codex
+dependencies: []
+deployments:
+- kind: uri
+  target: mcp
+  value: serena
+  runtime: claude
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:6d9b0348f56d3cefeab8f2b116934a9412ffa77685d2603afe8ff78bb73ede9d
+- kind: uri
+  target: mcp
+  value: serena
+  runtime: codex
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c9e8dc3a9307b2ca0ef88a409fa405498468e0d507302ae8d93a2a80406abc43
+mcp_servers:
+- serena
+mcp_configs:
+  serena:
+    name: serena
+    transport: stdio
+    args:
+    - --from
+    - git+https://github.com/oraios/serena
+    - serena
+    - start-mcp-server
+    - --context
+    - claude-code
+    - --project
+    - ~/Projects/Audio/tidalcycles-nix/
+    registry: false
+    command: uvx
+mcp_target_servers:
+  claude:
+  - serena
+  codex:
+  - serena

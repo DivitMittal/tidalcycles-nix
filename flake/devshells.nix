@@ -12,7 +12,7 @@ in {
     config,
     ...
   }: let
-    apm = pkgs.apm-cli;
+    apm = customLib.mkApmBin pkgs;
   in {
     devshells.default = {
       devshell = rec {
@@ -24,17 +24,18 @@ in {
           '';
           apm-init.text = customLib.mkApmInit pkgs apm;
         };
-        packages = lib.attrsets.attrValues {
-          inherit
-            (pkgs)
-            ### LSPs & Formatters
-            ## Nix
-            nixd
-            alejandra
-            ## AI context
-            apm-cli
-            ;
-        };
+        packages =
+          lib.attrsets.attrValues {
+            inherit
+              (pkgs)
+              ### LSPs & Formatters
+              ## Nix
+              nixd
+              alejandra
+              ;
+          }
+          ## AI context
+          ++ [apm];
       };
     };
   };

@@ -3,7 +3,9 @@ version: 1.0.0
 description: Comprehensive home-manager module for TidalCycles live coding (Haskell, SuperCollider, SuperDirt)
 author: DivitMittal
 license: LicenseRef-HONCL-1.0
-target: all
+targets:
+  - claude
+  - codex
 type: instructions
 
 dependencies:
@@ -20,4 +22,4 @@ dependencies:
         - --context
         - claude-code
         - --project
-        - ~/Projects/Cfgs/tidalcycles-nix/
+        - ~/Projects/Audio/tidalcycles-nix/
