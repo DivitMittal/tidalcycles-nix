@@ -275,7 +275,7 @@ For Haskell development alongside TidalCycles:
     enable = true;
 
     development = {
-      enableGhc = true;  # Default
+      enableGhc = false; # Default (GHC is already provided by the default tidal package)
       enableCabal = true;
       enableStack = true;
 

@@ -119,7 +119,7 @@
 
     # Development tools
     development = {
-      enableGhc = true;
+      enableGhc = false;
       enableCabal = true;
 
       extraHaskellPackages = with pkgs.haskellPackages; [
