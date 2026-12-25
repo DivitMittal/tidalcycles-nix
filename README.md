@@ -22,9 +22,9 @@
 
 ---
 
-A Home Manager module for the [TidalCycles](https://tidalcycles.org/) signal
-chain: Haskell pattern language, OSC transport, SuperCollider synthesis and
-SuperDirt sampling, configured as one typed option tree.
+A [Home Manager](https://github.com/nix-community/home-manager) module for the [TidalCycles](https://tidalcycles.org/) signal
+chain: Haskell pattern language, OSC transport, [SuperCollider](https://supercollider.github.io/) synthesis and
+[SuperDirt](https://github.com/musikinformatik/SuperDirt) sampling, configured as one typed option tree.
 
 ```mermaid
 flowchart LR
@@ -38,18 +38,18 @@ flowchart LR
 | --- | --- |
 | Pattern runtime | Boot profile, orbits, scheduling latency, frame timespan, imports and definitions |
 | Synthesis server | Buffers, real-time memory, wire buffers, nodes, bus topology, sample rate, block size |
-| Sampling | SuperDirt profile, Quarks, sample packs and directories |
+| Sampling | SuperDirt profile, [Quarks](https://github.com/supercollider-quarks/quarks), sample packs and directories |
 | Control | MIDI devices with per-device latency, and additional OSC targets |
-| Tooling | Editor integration, optional GHC toolchains, REPL and server launchers |
+| Tooling | Editor integration, optional [GHC](https://www.haskell.org/ghc/) toolchains, REPL and server launchers |
 
 - **Two profile axes.** Boot scripts range from minimal to MIDI, and system profiles (`minimal`, `standard`, `performance`, `studio`) set coherent latency, memory and polyphony budgets over them.
 - **Generated startup.** GHCi and `sclang` startup files are rendered from one option tree.
-- **Platforms.** NixOS, nix-darwin and standalone Home Manager.
+- **Platforms.** [NixOS](https://nixos.org/), [nix-darwin](https://github.com/nix-darwin/nix-darwin) and standalone Home Manager.
 
 ## Constraints
 
-- SuperCollider is Linux-only in nixpkgs, so macOS uses the upstream application bundle.
-- Quarks, and SC3-Plugins on macOS, are installed by helper scripts at run time, outside the store.
+- SuperCollider is Linux-only in [nixpkgs](https://github.com/NixOS/nixpkgs), so macOS uses the upstream application bundle.
+- Quarks, and [SC3-Plugins](https://github.com/supercollider/sc3-plugins) on macOS, are installed by helper scripts at run time, outside the store.
 - The NixOS audio module is a placeholder and does not configure real-time scheduling yet.
 
 ## References
