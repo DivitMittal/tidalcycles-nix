@@ -22,133 +22,38 @@
 
 ---
 
-Manages [TidalCycles](https://tidalcycles.org/) (Haskell), [SuperCollider](https://supercollider.github.io/), and [SuperDirt](https://github.com/musikinformatik/SuperDirt) via home-manager with cross-platform support (NixOS, nix-darwin, standalone).
+A Home Manager module for the [TidalCycles](https://tidalcycles.org/) signal
+chain: Haskell pattern language, OSC transport, SuperCollider synthesis and
+SuperDirt sampling, configured as one typed option tree.
 
-## Features
-
-- **Boot script profiles** — separate `.hs` files: `minimal`, `standard`, `extended`, `midi`
-- **SuperCollider server tuning** — buffers, memory, sample rate, block size
-- **MIDI & OSC** — declarative multi-device configuration
-- **Pre-built profiles** — `minimal`, `standard`, `performance`, `studio`
-- **Helper scripts** — `install-superdirt`, `start-superdirt`, `tidal-repl`, `sclang`
-- **Editor integration** — Vim/Neovim, Emacs, VS Code
-
-## Installation
-
-Add to your `flake.nix`:
-
-```nix
-inputs = {
-  nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  home-manager.url = "github:nix-community/home-manager";
-  tidalcycles-nix.url = "github:DivitMittal/tidalcycles-nix";
-};
+```mermaid
+flowchart LR
+  ed["Neovim · Emacs · VS Code"] --> ghci["GHCi + Tidal<br/>generated boot script"]
+  ghci -- "OSC" --> sd["SuperDirt"] --> sc["scsynth"] --> out["JACK · ALSA · CoreAudio"]
+  ghci -- "OSC" --> ext["external targets"]
+  sd --> midi["MIDI devices"]
 ```
 
-Import the module (pass `inputs` through to your home-manager module):
+| Domain | Declared state |
+| --- | --- |
+| Pattern runtime | Boot profile, orbits, scheduling latency, frame timespan, imports and definitions |
+| Synthesis server | Buffers, real-time memory, wire buffers, nodes, bus topology, sample rate, block size |
+| Sampling | SuperDirt profile, Quarks, sample packs and directories |
+| Control | MIDI devices with per-device latency, and additional OSC targets |
+| Tooling | Editor integration, optional GHC toolchains, REPL and server launchers |
 
-```nix
-imports = [ inputs.tidalcycles-nix.homeManagerModules.default ];
-```
+- **Two profile axes.** Boot scripts range from minimal to MIDI, and system profiles (`minimal`, `standard`, `performance`, `studio`) set coherent latency, memory and polyphony budgets over them.
+- **Generated startup.** GHCi and `sclang` startup files are rendered from one option tree.
+- **Platforms.** NixOS, nix-darwin and standalone Home Manager.
 
-Enable in your home configuration:
+## Constraints
 
-```nix
-programs.tidalcycles = {
-  enable = true;
-  boot.profile = "standard";
-  supercollider.enable = true;
-  superdirt.enable = true;
-};
-```
+- SuperCollider is Linux-only in nixpkgs, so macOS uses the upstream application bundle.
+- Quarks, and SC3-Plugins on macOS, are installed by helper scripts at run time, outside the store.
+- The NixOS audio module is a placeholder and does not configure real-time scheduling yet.
 
-On macOS, install SuperCollider.app first (`brew install --cask supercollider`). The helper scripts use `/Applications/SuperCollider.app/Contents/MacOS/sclang` by default; override with `supercollider.sclangPath` or `supercollider.package`.
+## References
 
-Then rebuild, install SuperDirt, and start:
-
-```bash
-home-manager switch --flake .
-install-superdirt       # first-time only
-install-sc3-plugins     # macOS only
-start-superdirt         # in one terminal
-tidal-repl              # in another terminal
-```
-
-## Profiles
-
-Drop-in home-manager modules for common setups:
-
-```nix
-imports = [
-  inputs.tidalcycles-nix.homeManagerModules.default
-  inputs.tidalcycles-nix.profiles.standard  # or minimal / performance / studio
-];
-```
-
-Override individual options on top:
-
-```nix
-imports = [
-  inputs.tidalcycles-nix.homeManagerModules.default
-  inputs.tidalcycles-nix.profiles.performance
-];
-
-programs.tidalcycles.boot.orbits = lib.mkForce 24;
-```
-
-## Configuration examples
-
-### Boot script
-
-```nix
-boot = {
-  profile = "extended";
-  orbits = 16;
-  connection = { address = "127.0.0.1"; port = 57120; latency = 0.05; };
-  extraFunctions = ''
-    let myPattern = fast 2 $ sound "bd sd"
-  '';
-};
-```
-
-### MIDI
-
-```nix
-midi = {
-  enable = true;
-  devices = [
-    { name = "Elektron Digitakt"; channels = 16; latency = 0.1; }
-    { name = "Novation Circuit";  channels = 16; latency = 0.05; }
-  ];
-};
-```
-
-### SuperCollider server
-
-```nix
-supercollider.serverOptions = {
-  numBuffers = 1024 * 512;
-  memSize    = 8192 * 64;
-  maxNodes   = 1024 * 64;
-  sampleRate = 48000;
-};
-```
-
-See [examples/](examples/) for complete working configs and [modules/home-manager/README.md](modules/home-manager/README.md) for full option documentation.
-
-## Platform notes
-
-| Platform | Notes |
-|---|---|
-| NixOS | SC3-Plugins in nixpkgs; JACK/ALSA audio |
-| nix-darwin | SuperCollider from `brew install --cask supercollider` (nixpkgs' build is Linux-only); SC3-Plugins via `install-sc3-plugins`; CoreAudio |
-| Standalone | Any Linux with Nix; manual audio setup |
-
-## Related
-
-- [DivitMittal/OS-nixCfg](https://github.com/DivitMittal/OS-nixCfg) — main Nix configurations
-- [TidalCycles docs](https://tidalcycles.org/docs/) · [SuperCollider docs](https://doc.sccode.org/) · [SuperDirt](https://github.com/musikinformatik/SuperDirt) · [home-manager](https://github.com/nix-community/home-manager)
-
-## For AI Agents
-
-Context files (`AGENTS.md`, `CLAUDE.md`) are generated — not committed. Run `apm compile` before exploring the repo to get directory-level guidance.
+- [Option reference](modules/home-manager/README.md), [quick start](docs/QUICK_START.md) and [examples](examples/)
+- Consumed by [infra-nixCfg](https://github.com/DivitMittal/infra-nixCfg)
+- Source-available under [HONCL-1.0](./LICENSE)
